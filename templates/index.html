@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Travel Itinerary Planner</h1>
+
+    <!-- Flash Messages Display -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Travel Planning Form -->
+    <form action="{{ url_for('plan_trip') }}" method="post">
+        <label for="start_city">Start City:</label>
+        <select id="start_city" name="start_city" required>
+            {% for city in cities %}
+            <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="end_city">End City:</label>
+        <select id="end_city" name="end_city" required>
+            {% for city in cities %}
+            <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" required>
+
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" required>
+
+        <label for="budget">Budget (₹):</label>
+        <input type="number" id="budget" name="budget" min="1" required>
+
+        <label for="items_required">Items Required (comma-separated):</label>
+        <input type="text" id="items_required" name="items_required" placeholder="e.g., Passport, Camera, Snacks" required>
+
+        <button type="submit">Plan Trip</button>
+    </form>
+</body>
+</html>

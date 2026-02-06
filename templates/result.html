@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Travel Itinerary Details</h1>
+
+    <!-- ✅ Flash Messages Display -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if error_message %}
+      <p class="error">{{ error_message }}</p>
+    {% else %}
+      <p><b>Start City:</b> {{ start_city }}</p>
+      <p><b>End City:</b> {{ end_city }}</p>
+      <p><b>Start Date:</b> {{ start_date }}</p>
+      <p><b>End Date:</b> {{ end_date }}</p>
+      <p><b>Budget:</b> ₹{{ budget }}</p>
+      <p><b>Items Required:</b> {{ ', '.join(items_required) }}</p>
+      <p><b>Shortest Distance:</b> {{ shortest_path_distance }} km</p>
+      <p><b>Best Route:</b> {{ ' → '.join(best_path) }}</p>
+
+      <!-- ✅ Alternative Routes Section -->
+      {% if alternative_paths|length > 1 %}
+        <h2>Alternative Routes:</h2>
+        {% for path in alternative_paths[1:] %}
+          <p>Route {{ loop.index }}: {{ ' → '.join(path) }}</p>
+        {% endfor %}
+      {% endif %}
+
+      <!-- ✅ Graph Visualization -->
+      <h2>Route Visualization</h2>
+      <img src="{{ url_for('static', filename=graph_image) }}" alt="Route Graph" width="700">
+    {% endif %}
+
+    <!-- ✅ Back to Home Link -->
+    <br>
+    <a href="/">Plan Another Trip</a>
+</body>
+</html>
